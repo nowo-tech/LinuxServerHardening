@@ -34,12 +34,13 @@ jobs:
           cp group_vars/all/vars.yml.example group_vars/all/vars.yml
           cp group_vars/all/vault.yml.example group_vars/all/vault.yml
           # Syntax-check does not run asserts; still avoid empty ignoreip in copied vars
-          printf '\nharden_fail2ban_ignoreip: "127.0.0.1"\n' >> group_vars/all/vars.yml
+          sed -i 's/^harden_fail2ban_ignoreip:.*/harden_fail2ban_ignoreip: "127.0.0.1"/' group_vars/all/vars.yml
           # Satisfy profile assert for syntax-check (runtime still needs -e @profiles/…)
           printf '\nharden_profile: lab\n' >> group_vars/all/vars.yml
 
       - name: Yamllint playbooks, roles, and Molecule
-        run: yamllint -d "{extends: relaxed, rules: {line-length: {max: 160}}}" playbooks roles group_vars inventories profiles molecule
+        run: |
+          yamllint -d "{extends: relaxed, rules: {line-length: {max: 160}}}" playbooks roles group_vars inventories profiles molecule
 
       - name: Syntax-check playbooks
         run: |
@@ -75,10 +76,10 @@ jobs:
       - name: Install Molecule
         run: |
           python -m pip install --upgrade pip
-          pip install "ansible-core>=2.14,<2.19" "molecule>=24.0,<26" "molecule-plugins[docker]>=23.5"
+          pip install "ansible-core>=2.14,<2.19" "molecule>=24.0,<26" "molecule-plugins[docker]>=23.5" passlib
 
       - name: Install collections
-        run: ansible-galaxy collection install -r requirements.yml -p ./collections
+        run: ansible-galaxy collection install -r requirements.yml
 
       - name: Molecule test
         env:

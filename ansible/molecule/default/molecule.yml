@@ -6,7 +6,7 @@
 dependency:
   name: galaxy
   options:
-    requirements-file: requirements.yml
+    requirements-file: ../../requirements.yml
 driver:
   name: docker
 platforms:
@@ -30,7 +30,9 @@ provisioner:
   playbooks:
     converge: converge.yml
   env:
-    ANSIBLE_ROLES_PATH: ../roles
+    ANSIBLE_ROLES_PATH: ../../roles
+    # CI installs the collections into ansible/collections (ansible.cfg collections_path); Molecule would otherwise ignore it.
+    ANSIBLE_COLLECTIONS_PATH: ${MOLECULE_PROJECT_DIRECTORY}/collections:~/.ansible/collections:/usr/share/ansible/collections
 verifier:
   name: ansible
 scenario:

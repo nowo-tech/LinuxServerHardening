@@ -1,0 +1,42 @@
+---
+# Used only by molecule/default/converge.yml. Defaults of group_vars/all/vars.yml.example that converge.yml does not set itself (generated once;
+# keys set in a converge play are excluded because vars_files outranks play vars).
+harden_auto_reboot: false
+harden_auto_reboot_time: 04:30
+harden_clamav_scan_paths:
+- /home
+- /var/www
+- /tmp
+- /opt
+harden_fail2ban_bantime: 1h
+harden_fail2ban_maxretry: 5
+harden_gha_runner_arch: x64
+harden_gha_runner_checksum: sha256:70920811a4f8ad4328818682bca5c6469c1c942fab52448868071d0063816613
+harden_gha_runner_home: /opt/actions-runner
+harden_gha_runner_labels: self-hosted,linux,debian
+harden_gha_runner_name: ''
+harden_gha_runner_purge_home: true
+harden_gha_runner_purge_user: false
+harden_gha_runner_require_unregister: true
+harden_gha_runner_url: REPLACE_ME_https://github.com/ORG/REPO
+harden_gha_runner_user: gha-runner
+harden_gha_runner_version: 2.337.0
+harden_health_disk_threshold_pct: 90
+harden_health_probe_timeout: 10
+harden_health_watchdog_oncalendar: '*:0/5'
+harden_monit_cpu_pct: 95
+harden_monit_daemon_seconds: 120
+harden_monit_load_1min: 8
+harden_monit_memory_pct: 90
+harden_ntp_pool: pool.ntp.org
+harden_ntp_servers:
+- pool.ntp.org
+harden_psad_auto_ids: false
+harden_psad_danger_level: 3
+harden_ssh_keys_exclusive: false
+harden_webhook_deploy_accept_hostkey: false
+harden_webhook_deploy_max_body_bytes: 1048576
+harden_webhook_deploy_purge_repo: false
+harden_webhook_deploy_purge_user: false
+harden_webhook_deploy_repo_url: ''
+harden_webhook_deploy_user: webhook-deploy
