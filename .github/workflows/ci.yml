@@ -34,7 +34,7 @@ jobs:
           cp group_vars/all/vars.yml.example group_vars/all/vars.yml
           cp group_vars/all/vault.yml.example group_vars/all/vault.yml
           # Syntax-check does not run asserts; still avoid empty ignoreip in copied vars
-          printf '\nharden_fail2ban_ignoreip: "127.0.0.1"\n' >> group_vars/all/vars.yml
+          sed -i 's/^harden_fail2ban_ignoreip:.*/harden_fail2ban_ignoreip: "127.0.0.1"/' group_vars/all/vars.yml
           # Satisfy profile assert for syntax-check (runtime still needs -e @profiles/…)
           printf '\nharden_profile: lab\n' >> group_vars/all/vars.yml
 
