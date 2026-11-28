@@ -101,6 +101,7 @@
     - name: Seed a local git repo for webhook deploy
       ansible.builtin.shell: |
         set -euo pipefail
+        apt-get update -qq >/dev/null
         apt-get install -y git >/dev/null
         rm -rf /tmp/nowo-src /var/www/app
         mkdir -p /tmp/nowo-src
