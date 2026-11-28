@@ -79,7 +79,7 @@ jobs:
           pip install "ansible-core>=2.14,<2.19" "molecule>=24.0,<26" "molecule-plugins[docker]>=23.5"
 
       - name: Install collections
-        run: ansible-galaxy collection install -r requirements.yml -p ./collections
+        run: ansible-galaxy collection install -r requirements.yml
 
       - name: Molecule test
         env:
