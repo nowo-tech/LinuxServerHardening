@@ -68,6 +68,13 @@
       Subsystem sftp internal-sftp -f AUTHPRIV -l INFO
   notify: Reload ssh
 
+- name: Comment out the distribution sftp Subsystem (the drop-in defines it; OpenSSH rejects a duplicate)
+  ansible.builtin.replace:
+    path: /etc/ssh/sshd_config
+    regexp: '^(Subsystem\s+sftp\s.*)$'
+    replace: '# \1 (replaced by the drop-in)'
+  notify: Reload ssh
+
 - name: Backup SSH moduli once
   ansible.builtin.copy:
     src: /etc/ssh/moduli
