@@ -39,7 +39,8 @@ jobs:
           printf '\nharden_profile: lab\n' >> group_vars/all/vars.yml
 
       - name: Yamllint playbooks, roles, and Molecule
-        run: yamllint -d "{extends: relaxed, rules: {line-length: {max: 160}}}" playbooks roles group_vars inventories profiles molecule
+        run: |
+          yamllint -d "{extends: relaxed, rules: {line-length: {max: 160}}}" playbooks roles group_vars inventories profiles molecule
 
       - name: Syntax-check playbooks
         run: |
