@@ -3,6 +3,8 @@
   hosts: all
   become: true
   gather_facts: true
+  vars_files:
+    - ../../group_vars/all/vars.yml.example
   vars:
     harden_profile: lab
     harden_allow_root_harden: true
@@ -132,6 +134,8 @@
   hosts: all
   become: true
   gather_facts: false
+  vars_files:
+    - ../../group_vars/all/vars.yml.example
   vars:
     harden_admin_user: molecule
     harden_groups:
@@ -168,6 +172,8 @@
   hosts: all
   become: true
   gather_facts: false
+  vars_files:
+    - ../../group_vars/all/vars.yml.example
   vars:
     harden_enable_node_exporter: false
     harden_enable_health_watchdog: false
@@ -219,6 +225,8 @@
   hosts: all
   become: true
   gather_facts: false
+  vars_files:
+    - ../../group_vars/all/vars.yml.example
   vars:
     harden_enable_node_exporter: true
     harden_node_exporter_listen: "127.0.0.1:9100"
@@ -242,6 +250,8 @@
   hosts: all
   become: true
   gather_facts: false
+  vars_files:
+    - ../../group_vars/all/vars.yml.example
   vars:
     harden_enable_gha_runner: false
     harden_enable_webhook_deploy: false
@@ -266,6 +276,8 @@
   hosts: all
   become: true
   gather_facts: false
+  vars_files:
+    - ../../group_vars/all/vars.yml.example
   vars:
     harden_enable_gha_runner: false
     harden_enable_webhook_deploy: true
