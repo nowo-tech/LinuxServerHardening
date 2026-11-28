@@ -1,5 +1,5 @@
 ---
-# Defaults of group_vars/all/vars.yml.example that converge.yml does not set itself (generated once;
+# Used only by molecule/default/converge.yml. Defaults of group_vars/all/vars.yml.example that converge.yml does not set itself (generated once;
 # keys set in a converge play are excluded because vars_files outranks play vars).
 harden_auto_reboot: false
 harden_auto_reboot_time: 04:30

@@ -100,6 +100,14 @@
   changed_when: "'CHANGED' in moduli_trim.stdout"
   notify: Reload ssh
 
+- name: Ensure the sshd privilege separation directory exists (sshd -t needs it before the service ever started)
+  ansible.builtin.file:
+    path: /run/sshd
+    state: directory
+    mode: "0755"
+    owner: root
+    group: root
+
 - name: Validate sshd configuration
   ansible.builtin.command: sshd -t
   changed_when: false
